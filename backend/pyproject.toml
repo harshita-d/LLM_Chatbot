@@ -1,16 +1,35 @@
-[tool.poetry]
-name = "app"
-version = "0.1.0"
-description = ""
-authors = [Harshita]
-readme = "README.md"
-
-[tool.poetry.dependencies]
-python = "^3.12"
-fastapi = "^0.121.1"
-uvicorn = {extras = ["standard"], version = "^0.38.0"}
-
-
 [build-system]
-requires = ["poetry-core"]
-build-backend = "poetry.core.masonry.api"
+requires=["hatchling"]
+build-backend="hatchling.build"
+
+[project]
+name="LLM-Chatbot"
+version="0.1.0"
+requires-python=">=3.13"
+dependency=[]
+dependencies = [
+    "langchain>=1.3.11",
+    "langchain-community>=0.4.2",
+    "langchain-openai>=1.3.3",
+    "langgraph>=1.2.6",
+    "python-dotenv>=1.2.2",
+]
+
+[tool.ruff] 
+target-version="py313"
+line-length=100
+
+[tool.ruff.lint]
+select=['E','F','I','W','UP']
+
+[tool.pytest.ini_opinions]
+asyncio_mode="auto"
+testpaths=['tests']
+
+[tool.hatch.build.targets.wheel]
+packages=['app']
+
+[dependency-groups]
+dev = [
+]
+
